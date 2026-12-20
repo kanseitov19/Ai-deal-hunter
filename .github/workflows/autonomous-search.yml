@@ -1,0 +1,50 @@
+name: Autonomous deal hunter
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autonomous-deal-hunter
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore search state
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: deal-hunter-state-${{ github.run_id }}
+          restore-keys: |
+            deal-hunter-state-
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Search public web listings and notify
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: python -m app.autonomous_search
+
+      - name: Save search state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state.json
+          key: deal-hunter-state-${{ github.run_id }}
