@@ -14,7 +14,7 @@ class DealIntakeTests(unittest.TestCase):
 
     def test_detect_category(self):
         self.assertEqual(detect_category("Видеокарта GTX 1060"), "components")
-        self.assertEqual(detect_category("Штатив Ulanzi"), "lighting")
+        self.assertEqual(detect_category("Штатив Ulanzi"), "tripod")
 
     def test_reject_invalid_url(self):
         with self.assertRaises(ValueError):
