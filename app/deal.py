@@ -8,7 +8,7 @@ from app.scoring import score_listing
 
 ALLOWED_CATEGORIES = {
     "microphone": ("микрофон", "петличка", "dji mic", "hollyland", "rode wireless"),
-    "lighting": ("свет", "лампа", "софтбокс", "godox", "ulanzi", "ring light"),
+    "lighting": ("свет", "лампа", "софтбокс", "godox", "ring light"),
     "tripod": ("штатив", "стойка", "трипод"),
     "computer": ("компьютер", "пк", "системный блок", "моноблок"),
     "components": ("видеокарта", "процессор", "материнская плата", "оперативная память", "ssd", "gtx", "rtx", "radeon"),
