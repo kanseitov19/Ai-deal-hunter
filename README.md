@@ -1,19 +1,22 @@
 # AI Deal Hunter KZ
 
-Telegram alert bot for potentially profitable listings in Kazakhstan.
+Telegram-бот для поиска потенциально выгодных объявлений в Казахстане.
 
-## Current MVP stage
-This first version verifies the Telegram connection. Marketplace collection and deal scoring are intentionally not enabled yet: OLX.kz and Kaspi.kz access methods must be checked before implementing collectors.
+## Текущий этап
 
-## GitHub secrets
-Set these in **Settings → Secrets and variables → Actions**:
-- `TELEGRAM_BOT_TOKEN` — token from @BotFather
-- `TELEGRAM_CHAT_ID` — your Telegram numeric chat ID
+Сейчас готовится базовая Telegram-интеграция. Сбор объявлений с OLX.kz и Kaspi.kz и оценка выгодности пока не включены. Перед подключением источников нужно проверить доступные способы получения объявлений и ограничения площадок.
 
-## Test the Telegram connection
-1. Open the repository's **Actions** tab.
-2. Select **Telegram connection test**.
-3. Click **Run workflow** → **Run workflow**.
-4. A test message should arrive in your Telegram chat.
+## Настройка Telegram
 
-Never put bot tokens in source files or commit them to the repository.
+1. Добавьте в **Settings → Secrets and variables → Actions** секрет:
+   - `TELEGRAM_BOT_TOKEN` — токен бота от @BotFather.
+2. Откройте своего бота в Telegram и нажмите **Start** или отправьте `/start`.
+3. Откройте вкладку **Actions** в этом репозитории.
+4. Выберите **Telegram connection test**.
+5. Нажмите **Run workflow** → **Run workflow**.
+
+Скрипт попробует определить ваш chat ID по последнему доступному сообщению `/start` и отправить тестовое сообщение. Если chat ID не определяется, проверьте журнал запуска в Actions. В таком случае можно будет задать `TELEGRAM_CHAT_ID` отдельным GitHub Secret.
+
+## Безопасность
+
+Не вставляйте токен бота в исходный код и не публикуйте его в Issues, коммитах или сообщениях. Храните его только в GitHub Secrets.
