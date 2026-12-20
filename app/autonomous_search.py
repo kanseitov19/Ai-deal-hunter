@@ -21,12 +21,14 @@ MAX_BUDGET_KZT = 100_000
 MIN_RESULTS_FOR_REFERENCE = 3
 
 SEARCHES = [
-    ("microphone", "site:obyavleniya.kaspi.kz Алматы петличка микрофон DJI Hollyland продажа"),
-    ("microphone", "Казахстан Алматы DJI Mic Mini Rode Wireless Hollyland Lark объявление цена"),
-    ("lighting", "site:obyavleniya.kaspi.kz Алматы Godox Ulanzi видеосвет кольцевая лампа продажа"),
-    ("tripod", "Казахстан Алматы штатив стойка Ulanzi штатив для телефона объявление цена"),
-    ("computer", "site:obyavleniya.kaspi.kz Алматы игровой компьютер системный блок i5 GTX RTX продажа"),
-    ("components", "Казахстан Алматы видеокарта GTX RTX процессор Intel i5 i7 SSD оперативная память объявление"),
+    ("microphone", "Алматы Казахстан DJI Mic Mini Hollyland Lark Rode Wireless петличный микрофон купить объявление цена"),
+    ("microphone", "Алматы Казахстан беспроводная петличка микрофон Type C Lightning продажа б/у"),
+    ("lighting", "Алматы Казахстан Godox Ulanzi видеосвет LED RGB лампа софтбокс продажа объявление"),
+    ("lighting", "Алматы Казахстан кольцевая лампа RGB свет для видео б/у цена"),
+    ("tripod", "Алматы Казахстан штатив Ulanzi стойка для телефона видеосъёмки продажа"),
+    ("computer", "Алматы Казахстан игровой компьютер системный блок Ryzen i5 GTX RTX б/у до 100000 тенге"),
+    ("components", "Алматы Казахстан видеокарта GTX 1060 1660 RTX процессор Intel i5 i7 продажа цена"),
+    ("components", "Алматы Казахстан SSD DDR4 оперативная память материнская плата блок питания продажа б/у"),
 ]
 
 
@@ -200,27 +202,41 @@ def main():
         print(f"Search worker failed: {exc}", file=sys.stderr)
         return 1
 
-    new_items = []
     seen = set(state.get("seen_urls", []))
+    new_items = []
+    unique_urls = set()
     for item in candidates:
-        if item["url"] not in seen:
+        url = item["url"]
+        if url not in seen and url not in unique_urls:
             new_items.append(item)
-            seen.add(item["url"])
-
-    # Record discovered URLs even if Telegram is not connected, avoiding repeat floods.
-    state["seen_urls"] = list(seen)
-    save_state(state)
+            unique_urls.add(url)
 
     chat_id = state.get("chat_id")
-    if token and chat_id:
-        for item in new_items[:10]:
-            try:
-                telegram_call(session, token, "sendMessage", chat_id=chat_id, text=format_alert(item), disable_web_page_preview=True)
-            except (requests.RequestException, RuntimeError) as exc:
-                print(f"Telegram send failed: {exc}", file=sys.stderr)
-                return 1
+    if not token or not chat_id:
+        print(
+            f"Search complete: {len(candidates)} candidates, {len(new_items)} pending. "
+            "Telegram is not connected; candidates were not marked as sent."
+        )
+        return 0
 
-    print(f"Search complete: {len(candidates)} candidates, {len(new_items)} new alerts.")
+    sent = 0
+    for item in new_items[:10]:
+        try:
+            telegram_call(
+                session, token, "sendMessage",
+                chat_id=chat_id,
+                text=format_alert(item),
+                disable_web_page_preview=True,
+            )
+        except (requests.RequestException, RuntimeError) as exc:
+            print(f"Telegram send failed; unsent links remain eligible next run: {exc}", file=sys.stderr)
+            return 1
+        # Persist each successful delivery so a later failure does not resend it.
+        state["seen_urls"].append(item["url"])
+        save_state(state)
+        sent += 1
+
+    print(f"Search complete: {len(candidates)} candidates, {sent} Telegram alerts sent.")
     return 0
 
 
