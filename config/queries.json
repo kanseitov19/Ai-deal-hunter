@@ -1,0 +1,20 @@
+{
+  "max_budget_kzt": 100000,
+  "categories": {
+    "Микрофоны и петлички": {
+      "domains": ["olx.kz"],
+      "keywords": ["петлич", "микрофон", "dji mic", "hollyland", "lark", "rode", "maono", "fifine", "boya"],
+      "queries": ["site:olx.kz микрофон петличка Алматы", "site:olx.kz DJI Mic OR Hollyland Lark OR Rode Wireless"]
+    },
+    "Свет и штативы": {
+      "domains": ["olx.kz"],
+      "keywords": ["штатив", "стойка", "кольцевая лампа", "софтбокс", "видеосвет", "ulanzi", "godox", "свет"],
+      "queries": ["site:olx.kz штатив видеосвет Алматы", "site:olx.kz Ulanzi Godox софтбокс лампа"]
+    },
+    "Компьютеры и комплектующие": {
+      "domains": ["olx.kz"],
+      "keywords": ["видеокарта", "процессор", "компьютер", "монитор", "gtx", "rtx", "radeon", "intel", "ryzen", "оперативная память", "ssd"],
+      "queries": ["site:olx.kz видеокарта процессор компьютер Алматы", "site:olx.kz GTX RTX Ryzen Intel SSD RAM"]
+    }
+  }
+}
