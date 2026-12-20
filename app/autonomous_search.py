@@ -141,7 +141,7 @@ def collect_candidates(session, state):
         priced = []
         for item in results:
             url = item.get("url", "")
-            if not url or not is_allowed_result(url) or url in seen:
+            if not url or not is_allowed_result(url):
                 continue
             title = (item.get("title") or "").strip()
             snippet = (item.get("content") or "").strip()
@@ -160,7 +160,7 @@ def collect_candidates(session, state):
             continue
         reference = int(statistics.median(x["price"] for x in priced))
         for item in priced:
-            if item["price"] >= reference:
+            if item["url"] in seen or item["price"] >= reference:
                 continue
             try:
                 score = score_listing(item["price"], reference, max_budget_kzt=MAX_BUDGET_KZT)
