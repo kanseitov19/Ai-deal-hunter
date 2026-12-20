@@ -175,18 +175,8 @@ def collect_candidates(session, state):
 
 
 def format_alert(item):
-    return (
-        "🔎 AI DEAL HUNTER — найден кандидат\n\n"
-        f"{item['title']}\n"
-        f"Категория: {item['category']}\n"
-        f"Цена в объявлении: {item['price']:,} ₸\n"
-        f"Ориентир по найденным результатам: {item['reference']:,} ₸\n"
-        f"Разница: {item['reference'] - item['price']:,} ₸ ({item['discount']}%)\n"
-        f"Предварительный балл: {item['score']}/100\n\n"
-        "Проверь состояние, комплектность, актуальность и продавца перед покупкой. "
-        "Ориентир рассчитан по поисковой выдаче и может быть неточным.\n"
-        f"{item['url']}"
-    )
+    # User requested link-only Telegram notifications.
+    return item["url"]
 
 
 def main():
