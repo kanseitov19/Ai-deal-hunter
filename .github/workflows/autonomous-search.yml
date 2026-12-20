@@ -3,7 +3,7 @@ name: Autonomous deal hunter
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: read
