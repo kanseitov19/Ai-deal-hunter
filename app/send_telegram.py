@@ -45,7 +45,7 @@ def main() -> int:
             return 1
 
     message = (
-        "🟢 AI Deal Hunter KZ: связь с Telegram работает.\\n\\n"
+        "🟢 AI Deal Hunter KZ: связь с Telegram работает.\n\n"
         "Следующий этап — подключение источников объявлений и фильтрация выгодных сделок."
     )
 
